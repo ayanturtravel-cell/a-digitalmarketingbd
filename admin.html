@@ -5,106 +5,193 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Admin Panel - A Digital Marketing BD</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#0f172a;color:white;padding:15px}
-.box{max-width:480px;margin:20px auto;background:#1e293b;padding:25px;border-radius:15px}
-h1{text-align:center;color:#22c55e;margin-bottom:5px}
-p{text-align:center;color:#94a3b8;font-size:14px;margin-bottom:20px}
-input{width:100%;padding:13px;margin:8px 0;border-radius:8px;border:1px solid #334155;background:#0f172a;color:white;outline:none}
-button{width:100%;padding:13px;border:none;border-radius:8px;font-weight:bold;cursor:pointer;margin-top:10px;font-size:16px}
-.green{background:#22c55e;color:white}
-.blue{background:#3b82f6;color:white}
-.orange{background:#f97316;color:white}
-.red{background:#ef4444;color:white}
-.gray{background:#475569;color:white}
-.card{background:#0f172a;padding:15px;border-radius:10px;margin-top:15px;border:1px solid #334155}
-.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.row button{width:auto;padding:8px 12px;font-size:13px}
-.hidden{display:none}
-label{font-size:13px;color:#cbd5e1}
-hr{border:1px solid #334155;margin:20px 0}
-.small{font-size:12px;color:#94a3b8;text-align:center;margin-top:10px}
+* { margin:0; padding:0; box-sizing:border-box; font-family:Arial, sans-serif; }
+body { background:linear-gradient(135deg,#0f172a,#1e293b); color:white; min-height:100vh; padding:20px; }
+.container { max-width:520px; margin:0 auto; }
+.logo { text-align:center; margin:20px 0; }
+.logo h1 { font-size:32px; color:#22c55e; }
+.logo p { color:#94a3b8; margin-top:5px; font-size:16px; }
+
+.card { background:#ffffff; color:#111; border-radius:20px; padding:30px; margin-bottom:25px; box-shadow:0 10px 30px rgba(0,0,0,0.3); }
+.card h2 { font-size:26px; margin-bottom:5px; text-align:center; }
+.card p { text-align:center; color:#64748b; font-size:15px; margin-bottom:20px; }
+
+label { display:block; font-weight:bold; font-size:15px; margin:15px 0 5px 0; color:#334155; }
+input { width:100%; padding:16px; font-size:17px; border:2px solid #e2e8f0; border-radius:12px; outline:none; }
+input:focus { border-color:#22c55e; }
+
+.btn { width:100%; padding:17px; border:none; border-radius:12px; font-size:19px; font-weight:bold; cursor:pointer; margin-top:15px; }
+.btn-green { background:#22c55e; color:white; }
+.btn-blue { background:#3b82f6; color:white; }
+.btn-orange { background:#f97316; color:white; }
+.btn-red { background:#ef4444; color:white; }
+.btn-gray { background:#64748b; color:white; }
+
+.hint { text-align:center; font-size:13px; color:#94a3b8; margin-top:12px; }
+.divider { text-align:center; margin:25px 0; color:#cbd5e1; font-weight:bold; }
+.hidden { display:none; }
+.admin-row { background:#f1f5f9; padding:15px; border-radius:12px; margin-top:10px; display:flex; justify-content:space-between; align-items:center; }
+.admin-row button { width:auto; padding:8px 14px; font-size:14px; margin:0 3px; }
 </style>
 </head>
 <body>
+<div class="container">
+<div class="logo">
+<h1>🚀 A Digital Marketing BD</h1>
+<p>Admin Control Panel</p>
+</div><!-- ============ LOGIN BOX ============ -->
+<div id="loginBox">
 
-<div class="box" id="loginBox">
-<h1>🔐 Admin Panel</h1>
-<p>A Digital Marketing BD</p>
-
-<h3>👑 Super Admin Login</h3>
-<input id="suUser" placeholder="Super Admin Username">
-<input id="suPass" type="password" placeholder="Super Admin Password">
-<button class="green" onclick="superLogin()">👑 Login as Super Admin</button>
-<p class="small">Super Admin: superadmin / ayanahmed</p>
-
-<hr>
-
-<h3>🛡️ Admin Login</h3>
-<input id="adUser" placeholder="Admin Username">
-<input id="adPass" type="password" placeholder="Admin Password">
-<button class="blue" onclick="adminLogin()">Login as Admin</button>
-
-<hr>
-
-<h3>📝 New Admin? Register Here</h3>
-<input id="regName" placeholder="Your Full Name">
-<input id="regUser" placeholder="Choose Username">
-<input id="regPass" type="password" placeholder="Choose Password">
-<button class="orange" onclick="registerAdmin()">📝 Register as Admin</button>
-<p class="small">নিজের Username + Password দাও, Super Admin Approve করলে লগইন করতে পারবা</p>
+<!-- SUPER ADMIN CARD -->
+<div class="card">
+<h2>👑 Super Admin</h2>
+<p>শুধুমাত্র মালিকের জন্য</p>
+<label>Username</label>
+<input id="suUser" placeholder="superadmin">
+<label>Password</label>
+<input id="suPass" type="password" placeholder="••••••••">
+<button class="btn btn-green" id="superBtn">👑 Login as Super Admin</button>
+<p class="hint">Username: superadmin | Password: ayanahmed</p>
 </div>
 
-<div class="box hidden" id="dashBox">
-<h1 id="welcome">Welcome 👋</h1>
+<div class="divider">━━━━━━━━━━━</div>
+
+<!-- ADMIN LOGIN CARD -->
+<div class="card">
+<h2>🛡️ Admin Login</h2>
+<p>Approved Admin দের জন্য</p>
+<label>Admin Username</label>
+<input id="adUser" placeholder="তোমার Username">
+<label>Admin Password</label>
+<input id="adPass" type="password" placeholder="তোমার Password">
+<button class="btn btn-blue" id="adminBtn">Login as Admin</button>
+</div>
+
+<div class="divider">━━━━━━━━━━━</div>
+
+<!-- REGISTER CARD -->
+<div class="card">
+<h2>📝 New Admin Register</h2>
+<p>নতুন এডমিনরা এখানে Register করো</p>
+<label>Your Full Name</label>
+<input id="regName" placeholder="যেমন: Rakib Hasan">
+<label>Choose Username</label>
+<input id="regUser" placeholder="যেমন: rakib123">
+<label>Choose Password</label>
+<input id="regPass" type="password" placeholder="নিজের Password দাও">
+<button class="btn btn-orange" id="regBtn">📝 Register as Admin</button>
+<p class="hint">Register করলে Super Admin Approve করবে, তারপর লগইন করতে পারবা</p>
+</div>
+
+</div>
+<!-- ============ LOGIN BOX END ============ --><!-- ============ DASHBOARD ============ -->
+<div id="dashBox" class="hidden">
+
+<div class="card">
+<h2 id="welcome">Welcome 👋</h2>
 <p id="roleText"></p>
 
-<div class="card">
 <label>💵 Dollar Rate (1$ = কত টাকা)</label>
 <input id="dollarRate" type="number" value="110">
-<button class="green" onclick="saveRate()">💾 Save Dollar Rate</button>
-</div>
+<button class="btn btn-green" onclick="saveRate()">💾 Save Dollar Rate</button>
 
-<div class="card">
 <label>📱 WhatsApp Number</label>
-<input id="waNum" placeholder="8801325118555" value="8801325118555">
-<button class="green" onclick="saveWA()">💾 Save WhatsApp</button>
+<input id="waNum" value="8801712345678">
+<button class="btn btn-green" onclick="saveWA()">💾 Save WhatsApp</button>
 </div>
 
 <div class="card">
-<h3>⏳ Pending Admins</h3>
+<h2>⏳ Pending Admins</h2>
+<p>এদের Approve করতে হবে</p>
 <div id="pendingList"></div>
 </div>
 
 <div class="card">
-<h3>✅ Approved Admins</h3>
+<h2>✅ Approved Admins</h2>
+<p>এরা লগইন করতে পারবে</p>
 <div id="approvedList"></div>
 </div>
 
-<button class="red" onclick="logout()">🚪 Logout</button>
-<a href="index.html"><button class="gray">🏠 Back to Website</button></a>
+<button class="btn btn-red" onclick="logout()">🚪 Logout</button>
+<a href="index.html"><button class="btn btn-gray">🏠 Back to Website</button></a>
+
+</div>
 </div>
 
 <script>
-if(!localStorage.getItem('adm_admins')){ localStorage.setItem('adm_admins', JSON.stringify([])); }
+if(!localStorage.getItem('adm_admins')) localStorage.setItem('adm_admins','[]');
 if(!localStorage.getItem('adm_rate')) localStorage.setItem('adm_rate','110');
-if(!localStorage.getItem('adm_wa')) localStorage.setItem('adm_wa','8801325118555');
+if(!localStorage.getItem('adm_wa')) localStorage.setItem('adm_wa','8801712345678');
 
 function getAdmins(){ return JSON.parse(localStorage.getItem('adm_admins')||'[]'); }
 function setAdmins(a){ localStorage.setItem('adm_admins', JSON.stringify(a)); }
 
-function superLogin(){
-  let u = document.getElementById('suUser').value.trim();
-  let p = document.getElementById('suPass').value.trim();
+// SUPER ADMIN LOGIN
+document.getElementById('superBtn').addEventListener('click', function(){
+  var u = document.getElementById('suUser').value.trim();
+  var p = document.getElementById('suPass').value.trim();
   if(u==='superadmin' && p==='ayanahmed'){
     showDash('Super Admin 👑','তুমি সবকিছু করতে পারবা');
   } else {
-    alert('❌ Wrong! Username: superadmin | Password: ayanahmed');
+    alert('❌ ভুল! Username: superadmin | Password: ayanahmed');
   }
-}
+});
 
-function registerAdmin(){
-  let name = document.getElementById('regName').value.trim();
-  let user = document.getElementById('regUser').value.trim();
-  let pass = document.getElementById('regPass').value.trim();
+// ADMIN LOGIN
+document.getElementById('adminBtn').addEventListener('click', function(){
+  var u = document.getElementById('adUser').value.trim();
+  var p = document.getElementById('adPass').value.trim();
+  var admins = getAdmins();
+  var f = admins.find(a=>a.user===u && a.pass===p);
+  if(!f){ alert('❌ Wrong Username / Password! আগে Register করছো?'); return; }
+  if(!f.approved){ alert('⏳ তুমি এখনো Approved না! Super Admin কে বলো Approve করতে!'); return; }
+  showDash('Admin: '+f.name,'তুমি Dollar Rate + WhatsApp বদলাতে পারবা');
+});
+
+// REGISTER
+document.getElementById('regBtn').addEventListener('click', function(){
+  var name = document.getElementById('regName').value.trim();
+  var user = document.getElementById('regUser').value.trim();
+  var pass = document.getElementById('regPass').value.trim();
   if(!name || !user || !pass){ alert('❌ সব ঘর পূরণ করো!'); return; }
+  var admins = getAdmins();
+  if(admins.find(a=>a.user===user)){ alert('❌ এই Username আগেই আছে!'); return; }
+  admins.push({name:name, user:user, pass:pass, approved:false});
+  setAdmins(admins);
+  alert('✅ Registration Done! এখন Super Admin Approve করলে লগইন করতে পারবা!');
+});
+
+function showDash(name, role){
+  document.getElementById('loginBox').classList.add('hidden');
+  document.getElementById('dashBox').classList.remove('hidden');
+  document.getElementById('welcome').innerText = 'Welcome, '+name+' 👋';
+  document.getElementById('roleText').innerText = role;
+  document.getElementById('dollarRate').value = localStorage.getItem('adm_rate');
+  document.getElementById('waNum').value = localStorage.getItem('adm_wa');
+  renderAdmins();
+}
+function renderAdmins(){
+  var admins = getAdmins();
+  var pending = admins.filter(a=>!a.approved);
+  var approved = admins.filter(a=>a.approved);
+  var pHtml = pending.length ? '' : '<p style="text-align:center;color:#94a3b8">কেউ Pending নাই</p>';
+  pending.forEach(function(a){
+    var idx = admins.indexOf(a);
+    pHtml += '<div class="admin-row"><span>'+a.name+' (@'+a.user+')</span><span><button class="btn btn-green" style="width:auto;padding:8px 12px" onclick="approveAdmin('+idx+')">Approve</button> <button class="btn btn-red" style="width:auto;padding:8px 12px" onclick="deleteAdmin('+idx+')">Delete</button></span></div>';
+  });
+  document.getElementById('pendingList').innerHTML = pHtml;
+  var aHtml = approved.length ? '' : '<p style="text-align:center;color:#94a3b8">কেউ Approved নাই</p>';
+  approved.forEach(function(a){
+    var idx = admins.indexOf(a);
+    aHtml += '<div class="admin-row"><span>'+a.name+' (@'+a.user+') ✅</span><button class="btn btn-red" style="width:auto;padding:8px 12px" onclick="deleteAdmin('+idx+')">Delete</button></div>';
+  });
+  document.getElementById('approvedList').innerHTML = aHtml;
+}
+function approveAdmin(idx){ var a=getAdmins(); a[idx].approved=true; setAdmins(a); alert('✅ Approved!'); renderAdmins(); }
+function deleteAdmin(idx){ if(!confirm('Delete করবা?')) return; var a=getAdmins(); a.splice(idx,1); setAdmins(a); renderAdmins(); }
+function saveRate(){ localStorage.setItem('adm_rate', document.getElementById('dollarRate').value); alert('✅ Dollar Rate Saved!'); }
+function saveWA(){ localStorage.setItem('adm_wa', document.getElementById('waNum').value); alert('✅ WhatsApp Saved!'); }
+function logout(){ location.reload(); }
+</script>
+</body>
+</html>
